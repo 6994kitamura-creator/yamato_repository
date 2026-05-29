@@ -1,0 +1,22 @@
+# 機密データ（実顧客名・担当者名を含むクレーム報告書）
+rag/source/
+rag/claims/
+rag/index.json
+rag/_staging/
+rag/_logs/
+
+# Node.js
+app/node_modules/
+app/dist/
+
+# 環境変数
+.env
+.env.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# エディタ
+.vscode/
+*.swp

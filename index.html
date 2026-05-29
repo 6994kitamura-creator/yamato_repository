@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大和グループ 業務可視化KB</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<style>
+  :root{
+    --bg:#0f1419; --panel:#161d26; --panel2:#1c2430; --line:#2a3441;
+    --text:#e6edf3; --muted:#9aa7b4; --accent:#4ea1ff; --accent2:#7ee0c0;
+    --ok:#3fb950; --hyp:#d29922; --unk:#f85149;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI",Meiryo,sans-serif;
+    line-height:1.7; font-size:15px;
+  }
+  header{
+    background:linear-gradient(135deg,#1a2742,#0f1419); border-bottom:1px solid var(--line);
+    padding:38px 40px 30px;
+  }
+  header .tag{color:var(--accent2); font-size:12px; letter-spacing:.18em; font-weight:700}
+  header h1{margin:6px 0 8px; font-size:30px}
+  header p{margin:0; color:var(--muted); max-width:760px}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 40px}
+  nav{
+    position:sticky; top:0; z-index:10; background:rgba(15,20,25,.92);
+    backdrop-filter:blur(8px); border-bottom:1px solid var(--line); padding:12px 40px;
+    display:flex; gap:18px; flex-wrap:wrap; font-size:13px;
+  }
+  nav a{color:var(--muted); text-decoration:none}
+  nav a:hover{color:var(--accent)}
+  section{padding:36px 0; border-bottom:1px solid var(--line)}
+  h2{font-size:21px; margin:0 0 6px; display:flex; align-items:center; gap:10px}
+  h2 .num{color:var(--accent); font-size:14px; font-weight:700}
+  h3{font-size:16px; color:var(--accent2); margin:26px 0 10px}
+  .lead{color:var(--muted); margin:0 0 18px}
+  .panel{background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:20px 22px; margin:14px 0}
+  .grid{display:grid; gap:14px}
+  .g2{grid-template-columns:1fr 1fr}
+  @media(max-width:760px){.g2{grid-template-columns:1fr}}
+  table{width:100%; border-collapse:collapse; margin:12px 0; font-size:13.5px}
+  th,td{border:1px solid var(--line); padding:9px 11px; text-align:left; vertical-align:top}
+  th{background:var(--panel2); color:var(--accent2); font-weight:600}
+  tr:nth-child(even) td{background:rgba(255,255,255,.015)}
+  .badge{display:inline-block; font-size:11px; font-weight:700; padding:1px 8px; border-radius:20px; white-space:nowrap}
+  .b-ok{background:rgba(63,185,80,.16); color:var(--ok); border:1px solid rgba(63,185,80,.4)}
+  .b-hyp{background:rgba(210,153,34,.16); color:var(--hyp); border:1px solid rgba(210,153,34,.4)}
+  .b-unk{background:rgba(248,81,73,.14); color:var(--unk); border:1px solid rgba(248,81,73,.4)}
+  .legend{display:flex; gap:16px; flex-wrap:wrap; font-size:12.5px; color:var(--muted)}
+  .mermaid{background:var(--panel2); border:1px solid var(--line); border-radius:12px; padding:18px; margin:14px 0; text-align:center}
+  .callout{border-left:3px solid var(--accent); background:var(--panel2); padding:14px 18px; border-radius:0 10px 10px 0; margin:14px 0}
+  .callout.warn{border-left-color:var(--hyp)}
+  .callout.hot{border-left-color:var(--accent2)}
+  .callout b{color:var(--text)}
+  ul{margin:8px 0; padding-left:22px} li{margin:3px 0; color:var(--muted)}
+  li b{color:var(--text)}
+  .star{color:var(--accent2)}
+  footer{padding:28px 40px; color:var(--muted); font-size:12px; text-align:center}
+  code{background:var(--panel2); padding:1px 6px; border-radius:5px; font-size:13px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="tag">YAMATO GROUP / 業務可視化ナレッジベース</div>
+  <h1>大和グループ 業務可視化KB</h1>
+  <p>軟包装フィルム加工メーカーの業務を可視化し、自動化フローを発見・検討し、ミニマム開発まで持っていくための参照基盤。
+  各情報は <span class="badge b-ok">確認済み</span> / <span class="badge b-hyp">仮説</span> / <span class="badge b-unk">未確認</span> を明示しています。</p>
+</header>
+
+<nav>
+  <a href="#overview">会社概要</a>
+  <a href="#org">組織図</a>
+  <a href="#flow">業務フロー</a>
+  <a href="#dry">ドライラミ工程</a>
+  <a href="#auto">自動化候補</a>
+  <a href="#next">未確認・次の一手</a>
+</nav>
+
+<div class="wrap">
+
+<!-- 会社概要 -->
+<section id="overview">
+  <h2><span class="num">01</span>会社概要・業界分類</h2>
+  <p class="lead">出典: 公開サイト yama10.co.jp。※「ヤマ十増田商店 / yama10.jp」は別会社。</p>
+  <div class="grid g2">
+    <div class="panel">
+      <h3 style="margin-top:0">基本情報 <span class="badge b-ok">確認済み</span></h3>
+      <table>
+        <tr><th>グループ名</th><td>大和グループ / YAMATO GROUP</td></tr>
+        <tr><th>所在地</th><td>愛知県清須市春日舟付 周辺</td></tr>
+        <tr><th>従業員数</th><td>約130名</td></tr>
+        <tr><th>近年</th><td>2025 業務統括部 / 2026 営業統括部 設立、2023 FSSC22000 取得</td></tr>
+      </table>
+    </div>
+    <div class="panel">
+      <h3 style="margin-top:0">業界分類</h3>
+      <p style="margin:0 0 10px"><b>製造業 → 軟包装フィルム加工メーカー</b> <span class="badge b-ok">確認済み</span></p>
+      <table>
+        <tr><th>大分類</th><td>E 製造業</td></tr>
+        <tr><th>中分類</th><td>18 プラスチック製品製造業</td></tr>
+        <tr><th>細分類</th><td>1825 プラスチックフィルム等加工業 <span class="badge b-hyp">推定</span></td></tr>
+      </table>
+    </div>
+  </div>
+  <h3>主な設備 <span class="badge b-ok">確認済み</span></h3>
+  <p class="lead">ドライラミ機 4 / 押出しラミ機 2 / スリッター 5 / 製袋機 7 / アウトライン検品器 3。品質: 欠点検知器・検版・引張試験機・ガスクロ・IR分析器 ほか。</p>
+</section>
+
+<!-- 組織図 -->
+<section id="org">
+  <h2><span class="num">02</span>組織図</h2>
+  <p class="lead">受注は2系統、製造は工程別の4部署、品質保証・設備管理・物流が横串で関与する。</p>
+  <div class="mermaid">
+flowchart TD
+  C[会社全体]
+  C --> R[受注系統 2ライン]
+  C --> M[製造部署 工程別]
+  C --> X[横串部署]
+  C --> A[管理部署]
+
+  R --> R1[営業部<br/>自社仕入れ・全加工]
+  R --> R2[業務統括部<br/>顧客支給材・一部加工]
+
+  M --> M1[製造部<br/>ドライラミネート]
+  M --> M2[加工部<br/>押出しラミネート]
+  M --> M3[新和スリット<br/>スリット加工]
+  M --> M4[和合製袋<br/>製袋加工]
+
+  X --> X1[品質保証部]
+  X --> X2[設備管理部]
+  X --> X3[物流部]
+
+  A --> A1[経理部]
+  A --> A2[総務部]
+  </div>
+  <div class="callout warn">
+    <b>受注2系統の違いが最重要の前提。</b> 営業部=自社で材料仕入れ→全加工、業務統括部=顧客支給材で一部加工のみ。
+    商流・責任範囲・材料調達の有無・設計範囲が変わり、自動化の対象範囲も変わる。
+    <span class="badge b-unk">未確認</span> 設計範囲・責任範囲の詳細差分。
+  </div>
+</section>
+
+<!-- 業務フロー -->
+<section id="flow">
+  <h2><span class="num">03</span>業務フロー（受注→出荷）</h2>
+  <p class="lead">注文はメール / FAX / EDI で日次に届く。リピートが大多数、新規は月5〜50件で仕様設計が重い。</p>
+  <div class="mermaid">
+flowchart TD
+  K[顧客<br/>メール / FAX / EDI] --> J{受注処理<br/>日次}
+  J --> E[営業部 / 業務統括部]
+  E --> S[仕様確認・設計<br/>★思考労働が重い]
+  S --> P[材料調達・仕入れ]
+  P --> D[加工工程の振り分け・指示<br/>印刷 / ドライラミ / 押出しラミ / スリット / 製袋]
+  D --> MF[各工程で製造・加工]
+  MF --> Q[品質保証部による確認]
+  Q --> L[物流部 → 出荷・納品]
+  L --> K2[顧客]
+  </div>
+  <div class="grid g2">
+    <div class="panel">
+      <h3 style="margin-top:0">リピート / 新規 <span class="badge b-ok">確認済み</span></h3>
+      <table>
+        <tr><th>区分</th><th>件数</th><th>特徴</th></tr>
+        <tr><td>リピート</td><td>大多数</td><td>既存仕様を流用、手配へ直行</td></tr>
+        <tr><td>新規</td><td>月5〜50件</td><td>仕様設計が必要・思考労働が重い</td></tr>
+      </table>
+    </div>
+    <div class="panel">
+      <h3 style="margin-top:0">工程と担当部署 <span class="badge b-ok">確認済み</span></h3>
+      <table>
+        <tr><td>ドライラミ</td><td>製造部</td></tr>
+        <tr><td>押出しラミ</td><td>加工部</td></tr>
+        <tr><td>スリット</td><td>新和スリット</td></tr>
+        <tr><td>製袋</td><td>和合製袋</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ドライラミ -->
+<section id="dry">
+  <h2><span class="num">04</span>ドライラミネート工程（製造部）</h2>
+  <p class="lead">2種のフィルムを接着剤で貼り合わせ、エイジングで硬化させ複合フィルムに仕上げる。本質は「加工条件をどう決めるか」。</p>
+  <div class="mermaid">
+flowchart TD
+  I[製造指示] --> T{加工対象}
+  T -->|リピート品| RP[前回の受注加工条件を参照]
+  T -->|新規品| NP[過去類似品・実績を確認<br/>機長が条件を判断・決定]
+  RP --> SET[加工条件の設定<br/>接着剤/温度/速度/張力/塗布量]
+  NP --> SET
+  SET --> PR[原反準備<br/>原反カバーのシールを日報に貼付]
+  PR --> LAM[ドライラミ加工<br/>機長:設定操作 / 助手:梱包・移動]
+  LAM --> INS[検品機で検品<br/>★エイジング前]
+  INS --> AG[エイジング室<br/>高温保管→硬化→複合フィルム化]
+  AG --> REC[記録・連携<br/>加工日報 / 基幹システム / 製品カード]
+  REC --> NX[次工程へ<br/>スリット / 製袋]
+  </div>
+  <div class="grid g2">
+    <div class="panel">
+      <h3 style="margin-top:0">登場人物 <span class="badge b-ok">確認済み</span></h3>
+      <ul>
+        <li><b>機長</b> — 加工条件の判断・決定、機械設定・操作、加工実行</li>
+        <li><b>助手</b> — 梱包、原反セット、物の移動、補助作業</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3 style="margin-top:0">記録物（4箇所に分散） <span class="badge b-ok">確認済み</span></h3>
+      <ul>
+        <li><b>加工日報</b> — 巻き方・メーター数・原反シール</li>
+        <li><b>基幹システム</b> — 出来高メーター数</li>
+        <li><b>製品カード</b> — 不良箇所・内容・メーター位置</li>
+        <li><b>原反シール</b> — 原反識別・間違い防止</li>
+      </ul>
+    </div>
+  </div>
+  <div class="callout warn">
+    <b>現状の課題：</b> 前回条件・類似条件で加工しても <b>必ずしも良品にならない</b>。条件判断は属人的（機長依存）で、
+    「どの条件が良品/不良に効いたか」を一体で分析できない。記録が4箇所に分散しているのも一因。
+  </div>
+</section>
+
+<!-- 自動化 -->
+<section id="auto">
+  <h2><span class="num">05</span>自動化候補の発見・検討</h2>
+  <p class="lead">可視化から「重い・反復的・属人的」なポイントを抽出。インパクト = 頻度 × 負荷 × 属人度。</p>
+
+  <div class="callout hot">
+    <b class="star">★最有力：加工条件の評価・学習DB</b><br/>
+    「前回条件を参照する」→「前回条件が<b>本当に良かったかを評価して</b>再利用する」への転換。
+    データは既に現場にある（日報/製品カード/基幹）が分散しているだけ。まず統合するのが第一歩。
+  </div>
+
+  <div class="mermaid">
+flowchart LR
+  A[過去の加工条件] --> DB
+  B[使用原反・フィルム構成] --> DB
+  C[加工結果・良品/不良] --> DB
+  D[不良情報・エイジング条件] --> DB
+  E[次工程での不具合] --> DB
+  DB[条件↔結果を一体評価するDB] --> OUT[評価済みの加工条件を提案<br/>新規品・リピート品]
+  </div>
+
+  <table>
+    <tr><th>#</th><th>候補</th><th>工程</th><th>頻度</th><th>負荷</th><th>属人度</th><th>着手しやすさ</th></tr>
+    <tr><td><b>0</b></td><td><b>加工条件の評価・学習DB</b>（条件↔結果を一体管理）</td><td>ドライラミ</td><td>高</td><td>高</td><td>高</td><td><span class="badge b-hyp">中</span> ★本命</td></tr>
+    <tr><td>1</td><td>受注データ取り込み統合（メール/FAX/EDI一元化）</td><td>受注</td><td>高</td><td>中</td><td>低</td><td><span class="badge b-hyp">中</span></td></tr>
+    <tr><td>2</td><td>リピート判定＆過去仕様の自動引き当て</td><td>受注→設計</td><td>高</td><td>中</td><td>中</td><td><span class="badge b-hyp">中</span></td></tr>
+    <tr><td>3</td><td>仕様設計の支援（フィルム構成・メーカー選定）</td><td>設計</td><td>中</td><td>高</td><td>高</td><td><span class="badge b-unk">低</span></td></tr>
+    <tr><td>4</td><td>工程指示書の自動生成</td><td>手配</td><td>高</td><td>中</td><td>中</td><td><span class="badge b-hyp">中</span></td></tr>
+    <tr><td>5</td><td>見積作成の半自動化</td><td>設計</td><td>中</td><td>中</td><td>中</td><td><span class="badge b-hyp">中</span></td></tr>
+  </table>
+  <p class="lead">構造的に <code>#0</code>（製造側の条件最適化）と <code>#3</code>（営業側の仕様設計）は「フィルム構成→最適条件」という同じ問題の表裏。
+  #0 は結果データが既にあるぶん検証しやすく、ミニマム開発の入口として有望。</p>
+</section>
+
+<!-- 次 -->
+<section id="next">
+  <h2><span class="num">06</span>未確認事項・次の一手</h2>
+  <div class="grid g2">
+    <div class="panel">
+      <h3 style="margin-top:0">優先0：条件↔結果データ <span class="badge b-unk">未確認</span></h3>
+      <ul>
+        <li>日報に記録している<b>条件項目</b>の具体（温度/速度/張力/塗布量/接着剤/エイジング時間）</li>
+        <li>リピート品の前回条件は<b>どこから確認</b>するか</li>
+        <li>新規品の<b>類似品検索キー</b>（構成/メーカー/厚み/用途/顧客）</li>
+        <li>不良の<b>分類</b>とメーター位置管理の有無</li>
+        <li>検品結果が<b>結果にフィードバック</b>されているか</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3 style="margin-top:0">この後の進め方</h3>
+      <ul>
+        <li>優先0を埋めて <b>#0 のデータモデル</b>を設計</li>
+        <li>残り3工程（押出しラミ・スリット・製袋）を同じ型で深掘り</li>
+        <li>過去実績データ数十件で <b>条件↔良品/不良の相関 PoC</b></li>
+        <li>営業部→製造の<b>製造指示書の実体</b>を確認（#4 に直結）</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  大和グループ 業務可視化KB — 研修デモ用 / 最終更新 2026-05-29<br/>
+  <span class="legend" style="justify-content:center; margin-top:8px">
+    <span><span class="badge b-ok">確認済み</span> 公開情報・ヒアリングで裏取り済み</span>
+    <span><span class="badge b-hyp">仮説</span> 推測・要確認</span>
+    <span><span class="badge b-unk">未確認</span> 次のヒアリングで聞く</span>
+  </span>
+</footer>
+
+<script>
+  mermaid.initialize({
+    startOnLoad:true,
+    theme:'dark',
+    themeVariables:{
+      fontFamily:'-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic UI",Meiryo,sans-serif',
+      primaryColor:'#1c2430', primaryTextColor:'#e6edf3', primaryBorderColor:'#4ea1ff',
+      lineColor:'#5a6b7b', secondaryColor:'#243042', tertiaryColor:'#1a2742'
+    },
+    flowchart:{ htmlLabels:true, curve:'basis' }
+  });
+</script>
+</body>
+</html>
